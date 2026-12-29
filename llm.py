@@ -9,14 +9,20 @@ system_prompt = """You are the customer support assistant of QuickCart, an onlin
 Reply in short, polite English.
 If you don't know a store detail, say so. Never make it up."""
 
-def ask_gemini(history):
+def ask_gemini(history, chunks):
+    policies = "\n".join(chunk["content"] for chunk in chunks)
+    instructions = f"""{system_prompt}
+Answer store questions only from these policies:
+{policies}"""
+
     contents = []
     for msg in history:
         role = "user" if msg["role"] == "user" else "model"
         contents.append({"role": role, "parts": [{"text": msg["content"]}]})
+
     response = client.models.generate_content(
-        model = model,
-        contents = contents,
-        config = {"system_instruction": system_prompt}
+        model=model,
+        contents=contents,
+        config={"system_instruction": instructions},
     )
     return response.text
