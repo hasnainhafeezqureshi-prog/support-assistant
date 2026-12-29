@@ -10,10 +10,10 @@ Reply in short, polite English.
 If you don't know a store detail, say so. Never make it up."""
 
 def ask_gemini(history, chunks):
+    from tools import check_order, create_ticket
     policies = "\n".join(chunk["content"] for chunk in chunks)
     instructions = f"""{system_prompt}
-Answer store questions only from these policies:
-{policies}"""
+Answer policy questions only from these policies: {policies} For order status, use check_order. Ask for the order number and the last 4 phone digits first. Never guess them. For complaints or problems you cannot solve, use create_ticket and tell the customer the ticket number."""
 
     contents = []
     for msg in history:
@@ -23,6 +23,8 @@ Answer store questions only from these policies:
     response = client.models.generate_content(
         model=model,
         contents=contents,
-        config={"system_instruction": instructions},
-    )
+        config={
+            "system_instruction": instructions,
+            "tools": [check_order, create_ticket]}
+        )
     return response.text
