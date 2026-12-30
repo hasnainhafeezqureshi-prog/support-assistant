@@ -50,4 +50,5 @@ if message:
             if data["sources"]:
                 st.caption("Searched in: " + ", ".join(data["sources"]))
     else:
-        st.error("Something went wrong. Please try again.")
+        code = response.status_code if response is not None else "no connection"
+        st.error(f"Something went wrong ({code}). Please try again.")
