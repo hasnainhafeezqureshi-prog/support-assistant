@@ -1,7 +1,11 @@
 import requests
 import streamlit as st
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
-API_URL = "http://127.0.0.1:8000/chat"
+API_URL = os.getenv("API_URL", "http://127.0.0.1:8000/chat")
+HEADERS = {"x-api-key": os.getenv("APP_API_KEY", "")}
 
 st.set_page_config(page_title="QuickCart Support", page_icon="🛍️")
 st.title("🛍️ QuickCart Support")
@@ -26,12 +30,11 @@ if message:
     st.session_state.messages.append({"role": "user", "content": message})
     with st.chat_message("user"):
         st.write(message)
-
         response = None
    
     try:
         with st.spinner("Typing..."):
-            response = requests.post(API_URL, json={"messages": st.session_state.messages}, timeout=60)
+            response = requests.post(API_URL, json={"messages": st.session_state.messages},headers=HEADERS, timeout=60)
     except requests.exceptions.RequestException:
         pass
 
