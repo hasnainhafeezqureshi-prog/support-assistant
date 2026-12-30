@@ -24,7 +24,7 @@ if message:
 
     ticket = classify(message)
     with st.sidebar:
-        st.subheader("Ticket Details")
+        st.subheader("Query Details")
         if ticket:
             st.write(f"Category: {ticket.category}")
             st.write(f"Urgency: {ticket.urgency}")
