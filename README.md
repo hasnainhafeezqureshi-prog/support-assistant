@@ -2,7 +2,7 @@
 
 AI customer support assistant for a demo online store.
 
-**Live demo:** https://support-assistant-psi.vercel.app
+**Live demo:** https://support-assistant-r7mpippdmysdutpugkjtsv.streamlit.app/
 
 ## Features
 - Answers policy questions from store documents (RAG) and shows the files searched
