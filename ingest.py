@@ -1,9 +1,5 @@
-import os
-from llm import client
+from config import client, db
 from chunker import load_chunks
-from supabase import create_client
-
-db = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
 
 def embed(text):
     result = client.models.embed_content(

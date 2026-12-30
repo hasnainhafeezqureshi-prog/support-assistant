@@ -1,4 +1,5 @@
-from ingest import db, embed
+from config import db
+from ingest import embed
 
 def search(question):
     vector = embed(f"task: question answering | query: {question}")

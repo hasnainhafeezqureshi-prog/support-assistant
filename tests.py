@@ -30,7 +30,7 @@ for number, (messages, expected) in enumerate(TESTS, 1):
     history = []
     for message in messages:
         history.append({"role": "user", "content": message})
-        reply = ask_gemini(history, search(message))
+        reply, _ = ask_gemini(history, search(message))
         history.append({"role": "assistant", "content": reply})
         time.sleep(5)
 

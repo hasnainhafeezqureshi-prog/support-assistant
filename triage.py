@@ -1,6 +1,6 @@
 from typing import Literal
 from pydantic import BaseModel
-from llm import client, model
+from config import client, model
 
 class Ticket(BaseModel):
     category: Literal["order_status", "return", "complaint", "general"]

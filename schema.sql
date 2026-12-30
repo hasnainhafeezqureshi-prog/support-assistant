@@ -43,3 +43,6 @@ alter table orders enable row level security;
 alter table tickets enable row level security;
 grant select on public.orders to service_role;
 grant select, insert on public.tickets to service_role;
+
+alter table orders add column failed_attempts int not null default 0;
+grant update (failed_attempts) on public.orders to service_role;
