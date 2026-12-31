@@ -6,6 +6,7 @@ from llm import ask_gemini
 from retriever import search
 from triage import classify
 import logging
+from fastapi.responses import JSONResponse
 logging.basicConfig(level=logging.INFO, force=True)
 
 app = FastAPI()
@@ -19,6 +20,14 @@ async def log_time(request, call_next):
         status = "ok" if response.status_code < 400 else "failed"
         logging.info(f"Chat {status} in {seconds:.2f}s")
     return response
+
+@app.exception_handler(Exception)
+async def handle_error(request, exc):
+    logging.error(f"Chat failed: {type(exc).__name__}: {exc}")
+    return JSONResponse(
+        status_code=503,
+        content={"detail": "Sorry, something went wrong. Please try again shortly."},
+    )
 
 class ChatRequest(BaseModel):
     messages: list[dict]

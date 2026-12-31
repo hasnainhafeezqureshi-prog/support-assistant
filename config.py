@@ -15,6 +15,5 @@ client = genai.Client(
         http_status_codes=[429, 500, 502, 503, 504],
     ))
 )
-
 db = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_KEY"))
 model = "gemini-3.5-flash-lite"
