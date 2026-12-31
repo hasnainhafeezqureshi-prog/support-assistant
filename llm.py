@@ -1,5 +1,6 @@
 from config import client, model
 from tools import check_order, create_ticket
+import logging
 
 system_prompt = """You are the customer support assistant of QuickCart, an online store.
 Reply in short, polite English.
@@ -22,5 +23,12 @@ Answer policy questions only from these policies: {policies} For order status, u
             "system_instruction": instructions,
             "tools": [check_order, create_ticket]}
         )
+    usage = response.usage_metadata
+    logging.info(
+    f"Tokens in={usage.prompt_token_count} "
+    f"out={usage.candidates_token_count} "
+    f"total={usage.total_token_count}"
+    )
+    
     used_tool = bool(response.automatic_function_calling_history)
     return response.text, used_tool
