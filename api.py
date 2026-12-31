@@ -1,7 +1,7 @@
 import os
 import time
 from fastapi import FastAPI, Header, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from llm import ask_gemini
 from retriever import search
 from triage import classify
@@ -22,6 +22,16 @@ async def log_time(request, call_next):
 
 class ChatRequest(BaseModel):
     messages: list[dict]
+    @field_validator("messages")
+    @classmethod
+    def check_messages(cls, messages):
+        if not messages or not all("role" in m and "content" in m for m in messages):
+            raise ValueError("Each message needs role and content")
+        if len(str(messages[-1]["content"])) > 500:
+            raise ValueError("Message too long (max 500 characters)")
+        if any(len(str(m["content"])) > 4000 for m in messages):
+            raise ValueError("Chat history message too long")
+        return messages[-20:]
 
 @app.post("/chat")
 def chat(request: ChatRequest, x_api_key: str = Header("")):
