@@ -8,8 +8,17 @@ If you don't know a store detail, say so. Never make it up."""
 
 def ask_gemini(history, chunks):
     policies = "\n".join(chunk["content"] for chunk in chunks)
-    instructions = f"""{system_prompt}
-Answer policy questions only from these policies: {policies} For order status, use check_order. Ask for the order number and the last 4 phone digits first. Never guess them. For complaints or problems you cannot solve, use create_ticket and tell the customer the ticket number."""
+    instructions = f"""
+
+{system_prompt}
+Answer policy questions only from these policies: {policies} For order status, use check_order. Ask for the order number and the last 4 phone digits first. Never guess them. For complaints or problems you cannot solve, use create_ticket and tell the customer the ticket number.
+Human handover rules:
+- If the customer asks for a human, is very upset, wants a refund exception, is locked out of order lookup, or the answer is not in the policy, do not guess.
+- Create a support ticket with the ticket tool, including a short summary of the problem.
+- If the tool needs details you do not have, ask for them first.
+- Give the customer the ticket number and say a team member will follow up. Never claim a ticket was created unless the tool confirmed it.
+
+"""
 
     contents = []
     for msg in history:
