@@ -24,7 +24,7 @@ for msg in st.session_state.messages:
         if msg.get("sources"):
             st.caption("Searched in: " + ", ".join(msg["sources"]))
 
-message = st.chat_input("How can I assist you today?")
+message = st.chat_input("How can I assist you today?", max_chars=500)
 
 if message:
     st.session_state.messages.append({"role": "user", "content": message})
