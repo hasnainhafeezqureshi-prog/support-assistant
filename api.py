@@ -1,11 +1,24 @@
 import os
+import time
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
 from llm import ask_gemini
 from retriever import search
 from triage import classify
+import logging
+logging.basicConfig(level=logging.INFO, force=True)
 
 app = FastAPI()
+
+@app.middleware("http")
+async def log_time(request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)
+    if request.url.path == "/chat":
+        seconds = time.perf_counter() - start
+        status = "ok" if response.status_code < 400 else "failed"
+        logging.info(f"Chat {status} in {seconds:.2f}s")
+    return response
 
 class ChatRequest(BaseModel):
     messages: list[dict]
