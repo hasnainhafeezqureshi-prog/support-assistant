@@ -1,0 +1,7 @@
+google-genai
+python-dotenv
+pydantic
+supabase
+fastapi
+uvicorn
+requests
