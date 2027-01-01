@@ -11,6 +11,10 @@ logging.basicConfig(level=logging.INFO, force=True)
 
 app = FastAPI()
 
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
 @app.middleware("http")
 async def log_time(request, call_next):
     start = time.perf_counter()
